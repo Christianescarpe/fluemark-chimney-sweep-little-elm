@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Phone } from 'lucide-react';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
 import { RichText } from '@/components/RichText';
 import { buildPageMetadata, buildWebPageSchema } from '@/lib/seo';
@@ -39,7 +38,6 @@ export default async function OurServicesPage() {
 
       <section className="bg-charcoal py-14 text-pure sm:py-20">
         <div className="container-fluemark max-w-4xl">
-          <Breadcrumbs items={breadcrumbs} lightText />
           <h1 className="font-heading text-3xl font-extrabold text-pure sm:text-5xl">{hub.h1}</h1>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-smoke/95 sm:text-lg">
             {hub.heroSubtitle}

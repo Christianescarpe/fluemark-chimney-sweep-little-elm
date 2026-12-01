@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
 import { buildPageMetadata, buildWebPageSchema } from '@/lib/seo';
 import { getPrivacyPageContent, getSiteSettings } from '@/lib/wordpress';
@@ -32,7 +31,6 @@ export default async function PrivacyPolicyPage() {
 
       <section className="bg-charcoal py-14 text-pure sm:py-16">
         <div className="container-fluemark max-w-4xl">
-          <Breadcrumbs items={breadcrumbs} lightText />
           <h1 className="font-heading text-3xl font-extrabold text-pure sm:text-4xl">
             {privacy.h1}
           </h1>

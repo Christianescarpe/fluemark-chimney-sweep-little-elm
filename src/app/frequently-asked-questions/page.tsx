@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Phone } from 'lucide-react';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { JsonLd } from '@/components/JsonLd';
 import { buildPageMetadata, buildWebPageSchema } from '@/lib/seo';
@@ -37,7 +36,6 @@ export default async function FrequentlyAskedQuestionsPage() {
 
       <section className="bg-charcoal py-14 text-pure sm:py-20">
         <div className="container-fluemark max-w-4xl">
-          <Breadcrumbs items={breadcrumbs} lightText />
           <h1 className="font-heading text-3xl font-extrabold text-pure sm:text-5xl">
             {faqHub.h1}
           </h1>

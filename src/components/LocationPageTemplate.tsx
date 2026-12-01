@@ -13,7 +13,6 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { LocationPageData, ServicePageData, SiteSettings } from '@/cms/types';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { GoogleMapEmbed } from '@/components/GoogleMapEmbed';
 import { JsonLd } from '@/components/JsonLd';
@@ -34,12 +33,6 @@ export function LocationPageTemplate({
   allLocations,
   schema,
 }: LocationPageTemplateProps) {
-  const breadcrumbs = [
-    { name: 'Home', path: '/' },
-    { name: 'Service Areas', path: '/service-areas' },
-    { name: `Chimney Sweep ${location.cityName}`, path: `/${location.slug}` },
-  ];
-
   const cityMapEmbedUrl = `https://www.google.com/maps?q=${location.mapQueryCoords}&z=12&output=embed`;
   const shortCity = location.cityName.replace(/,\s*TX$/i, '');
 
@@ -126,9 +119,7 @@ export function LocationPageTemplate({
 
         <div className="container-fluemark relative z-10 py-20 sm:py-28 lg:py-32">
           <div className="max-w-3xl animate-fade-up">
-            <Breadcrumbs items={breadcrumbs} lightText />
-
-            <div className="mt-2 inline-flex items-center gap-2 rounded-full border border-fluemark/45 bg-charcoal-light/80 px-4 py-1.5 text-xs font-semibold tracking-wide text-smoke backdrop-blur-sm sm:text-sm">
+            <div className="inline-flex items-center gap-2 rounded-full border border-fluemark/45 bg-charcoal-light/80 px-4 py-1.5 text-xs font-semibold tracking-wide text-smoke backdrop-blur-sm sm:text-sm">
               <MapPin className="h-3.5 w-3.5 text-fluemark" aria-hidden="true" />
               <span>
                 {location.cityName} • {location.countyName} ({location.distanceNote})

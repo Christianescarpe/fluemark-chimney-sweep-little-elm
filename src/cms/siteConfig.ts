@@ -4,7 +4,7 @@ const rawSiteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : 'https://www.fluemarkchimneylittleelm.com')
+    : 'https://www.chimneysweeplittleelm.site')
 ).replace(/\/$/, '');
 const rawPhoneDisplay = (process.env.NEXT_PUBLIC_BUSINESS_PHONE || '(469) 916-8671').trim();
 const rawPhoneHref = (process.env.NEXT_PUBLIC_BUSINESS_PHONE_HREF || 'tel:+14699168671').trim();

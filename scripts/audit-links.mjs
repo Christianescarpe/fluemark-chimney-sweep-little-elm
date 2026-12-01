@@ -61,10 +61,10 @@ async function runLinkAudit() {
     const html = await res.text();
     const mainHtml = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '';
 
-    // Check Breadcrumbs on all inner pages
+    // Check BreadcrumbList JSON-LD on all inner pages (visual hero breadcrumbs intentionally omitted)
     if (route !== '/') {
-      if (!/aria-label=["']Breadcrumb["']/i.test(mainHtml)) {
-        errors.push(`${route}: Missing semantic Breadcrumb navigation`);
+      if (/aria-label=["']Breadcrumb["']/i.test(mainHtml)) {
+        errors.push(`${route}: Unexpected hero Breadcrumb UI present`);
       }
       if (!html.includes('"@type":"BreadcrumbList"')) {
         errors.push(`${route}: Missing BreadcrumbList JSON-LD`);

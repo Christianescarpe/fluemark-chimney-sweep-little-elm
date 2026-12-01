@@ -16,7 +16,6 @@ import {
 } from 'lucide-react';
 import { locationSlugsList } from '@/cms/locationsData';
 import { serviceSlugsList } from '@/cms/servicesData';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { GoogleMapEmbed } from '@/components/GoogleMapEmbed';
 import { JsonLd } from '@/components/JsonLd';
@@ -140,7 +139,6 @@ export default async function IndividualServicePage({ params }: ServicePageProps
       <section className="relative overflow-hidden bg-charcoal py-14 text-pure sm:py-20">
         <div className="container-fluemark grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="animate-fade-up lg:col-span-7">
-            <Breadcrumbs items={breadcrumbs} lightText />
             <div className="inline-flex items-center gap-2 rounded-full border border-fluemark/40 bg-charcoal-light px-3.5 py-1 text-xs font-semibold text-fluemark">
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Little Elm &amp; Denton County, TX</span>
