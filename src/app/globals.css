@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-charcoal: #1B2023;
+    --color-fluemark-blue: #799FBB;
+    --color-steel-blue: #628299;
+    --color-smoke-gray: #E1E0DE;
+    --color-pure-white: #FFFFFF;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color: #1B2023;
+    background-color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    color: #1B2023;
+    background-color: #FFFFFF;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-outfit), var(--font-plus-jakarta), system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .container-fluemark {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-fluemark px-6 py-3.5 font-heading text-base font-semibold text-pure shadow-sm transition-all duration-200 hover:bg-fluemark-steel focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fluemark active:scale-[0.99];
+  }
+
+  .btn-secondary-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-pure/85 bg-transparent px-6 py-3.5 font-heading text-base font-semibold text-pure transition-all duration-200 hover:border-pure hover:bg-pure/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pure;
+  }
+
+  .btn-secondary-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-charcoal bg-transparent px-6 py-3.5 font-heading text-base font-semibold text-charcoal transition-all duration-200 hover:bg-charcoal hover:text-pure focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal;
+  }
+
+  .card-fluemark {
+    @apply rounded-2xl border border-smoke bg-pure shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-fluemark/60 hover:shadow-elevated;
+  }
+}
+
+/* Native details/summary accordion transitions without JS overhead */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
