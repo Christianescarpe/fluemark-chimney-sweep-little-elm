@@ -3,6 +3,7 @@ import localFont from 'next/font/local';
 import './globals.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { ScrollMotionRuntime } from '@/components/ScrollMotionRuntime';
 import { StickyMobileCallBar } from '@/components/StickyMobileCallBar';
 import { getSiteSettings } from '@/lib/wordpress';
 
@@ -57,6 +58,7 @@ export default async function RootLayout({
   return (
     <html lang="en" className={`${outfit.variable} ${plusJakarta.variable}`}>
       <body className="flex min-h-screen flex-col font-sans text-charcoal antialiased">
+        <ScrollMotionRuntime />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-charcoal focus:px-4 focus:py-2.5 focus:font-heading focus:text-sm focus:font-bold focus:text-pure"

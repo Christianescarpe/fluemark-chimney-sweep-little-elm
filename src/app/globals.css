@@ -9,6 +9,7 @@
     --color-steel-blue: #628299;
     --color-smoke-gray: #E1E0DE;
     --color-pure-white: #FFFFFF;
+    --ease-fluemark: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   html {
@@ -22,7 +23,7 @@
   body {
     color: #1B2023;
     background-color: #FFFFFF;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -37,19 +38,231 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-fluemark px-6 py-3.5 font-heading text-base font-semibold text-pure shadow-sm transition-all duration-200 hover:bg-fluemark-steel focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fluemark active:scale-[0.99];
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-fluemark px-6 py-3.5 font-heading text-base font-semibold text-pure shadow-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-fluemark-steel hover:shadow-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fluemark active:translate-y-0 active:scale-[0.99];
   }
 
   .btn-secondary-light {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-pure/85 bg-transparent px-6 py-3.5 font-heading text-base font-semibold text-pure transition-all duration-200 hover:border-pure hover:bg-pure/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pure;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-pure/85 bg-transparent px-6 py-3.5 font-heading text-base font-semibold text-pure transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-pure hover:bg-pure/10 hover:shadow-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pure active:translate-y-0 active:scale-[0.99];
   }
 
   .btn-secondary-dark {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-charcoal bg-transparent px-6 py-3.5 font-heading text-base font-semibold text-charcoal transition-all duration-200 hover:bg-charcoal hover:text-pure focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-charcoal bg-transparent px-6 py-3.5 font-heading text-base font-semibold text-charcoal transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-charcoal hover:text-pure hover:shadow-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal active:translate-y-0 active:scale-[0.99];
   }
 
   .card-fluemark {
-    @apply rounded-2xl border border-smoke bg-pure shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-fluemark/60 hover:shadow-elevated;
+    @apply rounded-2xl border border-smoke bg-pure shadow-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-fluemark/70 hover:shadow-elevated;
+  }
+
+  .pillar-card {
+    @apply rounded-2xl border border-smoke bg-fluemark-tint/60 p-7 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-fluemark hover:bg-pure hover:shadow-card;
+  }
+
+  .pillar-icon {
+    @apply flex h-12 w-12 items-center justify-center rounded-xl bg-charcoal text-fluemark transition-all duration-300 ease-out;
+  }
+
+  .pillar-card:hover .pillar-icon {
+    @apply scale-110 bg-fluemark text-pure shadow-sm;
+  }
+
+  .step-card {
+    @apply relative rounded-2xl border border-pure/15 bg-charcoal-light p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-fluemark/60 hover:shadow-elevated;
+  }
+
+  .step-badge {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-xl bg-fluemark font-heading text-base font-extrabold text-pure transition-transform duration-300 ease-out;
+  }
+
+  .step-card:hover .step-badge {
+    @apply scale-110;
+  }
+}
+
+/* Consistent button & link icon micro-interactions */
+.btn-primary svg,
+.btn-secondary-light svg,
+.btn-secondary-dark svg {
+  transition: transform 0.28s var(--ease-fluemark);
+}
+
+.btn-primary:hover svg:last-child:not(:first-child),
+.btn-secondary-light:hover svg:last-child:not(:first-child),
+.btn-secondary-dark:hover svg:last-child:not(:first-child) {
+  transform: translateX(3px);
+}
+
+.btn-primary:hover svg:first-child:not(:last-child) {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+/* Staggered Hero Page-Load Entrance Animations */
+@keyframes heroItemReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroMediaReveal {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.96, 0.96, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.hero-stagger-1 {
+  animation: heroItemReveal 0.6s var(--ease-fluemark) 0.02s both;
+}
+.hero-stagger-2 {
+  animation: heroItemReveal 0.68s var(--ease-fluemark) 0.1s both;
+}
+.hero-stagger-3 {
+  animation: heroItemReveal 0.68s var(--ease-fluemark) 0.18s both;
+}
+.hero-stagger-4 {
+  animation: heroItemReveal 0.68s var(--ease-fluemark) 0.26s both;
+}
+.hero-stagger-5 {
+  animation: heroItemReveal 0.68s var(--ease-fluemark) 0.34s both;
+}
+.hero-media-enter {
+  animation: heroMediaReveal 0.78s var(--ease-fluemark) 0.14s both;
+}
+
+/* Dropdown & Mobile Drawer Entrance */
+@keyframes dropdownReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 6px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+}
+
+@keyframes mobileDrawerReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-dropdown-in {
+  animation: dropdownReveal 0.22s var(--ease-fluemark) forwards;
+}
+
+.animate-drawer-in {
+  animation: mobileDrawerReveal 0.24s var(--ease-fluemark) forwards;
+}
+
+/* GPU-Accelerated Scroll-Triggered Reveal System */
+[data-reveal] {
+  transition-property: opacity, transform;
+  transition-duration: 0.68s;
+  transition-timing-function: var(--ease-fluemark);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal][data-reveal-pending='true'] {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+[data-reveal='fade-up'][data-reveal-pending='true'] {
+  transform: translate3d(0, 28px, 0);
+}
+
+[data-reveal='fade-in'][data-reveal-pending='true'] {
+  transform: translate3d(0, 0, 0);
+}
+
+[data-reveal='fade-left'][data-reveal-pending='true'] {
+  transform: translate3d(-32px, 0, 0);
+}
+
+[data-reveal='fade-right'][data-reveal-pending='true'] {
+  transform: translate3d(32px, 0, 0);
+}
+
+[data-reveal='zoom-in'][data-reveal-pending='true'] {
+  transform: scale3d(0.94, 0.94, 1);
+}
+
+[data-reveal='scale-up'][data-reveal-pending='true'] {
+  transform: translate3d(0, 20px, 0) scale3d(0.96, 0.96, 1);
+}
+
+[data-reveal][data-revealed='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+}
+
+/* Desktop Parallax Layers (Disabled on Mobile < 768px for Smooth Native Touch Scrolling) */
+@media (min-width: 768px) {
+  .parallax-hero-layer {
+    transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.1);
+    will-change: transform;
+  }
+
+  .parallax-media-layer {
+    transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.06);
+    will-change: transform;
+  }
+}
+
+/* Image Frame Hover Zoom Polish */
+.media-zoom-frame {
+  overflow: hidden;
+}
+
+.media-zoom-frame img {
+  transition: transform 0.55s var(--ease-fluemark);
+}
+
+.media-zoom-frame:hover img {
+  transform: scale(1.045);
+}
+
+/* Accessibility: Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-stagger-1,
+  .hero-stagger-2,
+  .hero-stagger-3,
+  .hero-stagger-4,
+  .hero-stagger-5,
+  .hero-media-enter,
+  .animate-dropdown-in,
+  .animate-drawer-in {
+    animation: none !important;
+  }
+
+  [data-reveal],
+  [data-reveal][data-reveal-pending='true'] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .parallax-hero-layer,
+  .parallax-media-layer {
+    transform: none !important;
   }
 }
 
@@ -59,4 +272,8 @@ details > summary {
 }
 details > summary::-webkit-details-marker {
   display: none;
+}
+
+details[open] > div {
+  animation: mobileDrawerReveal 0.25s var(--ease-fluemark);
 }

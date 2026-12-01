@@ -34,8 +34,10 @@ export default async function AboutUsPage() {
 
       <section className="bg-charcoal py-14 text-pure sm:py-20">
         <div className="container-fluemark max-w-4xl">
-          <h1 className="font-heading text-3xl font-extrabold text-pure sm:text-5xl">{about.h1}</h1>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-smoke/95 sm:text-lg">
+          <h1 className="hero-stagger-1 font-heading text-3xl font-extrabold text-pure sm:text-5xl">
+            {about.h1}
+          </h1>
+          <p className="hero-stagger-2 mt-4 max-w-3xl text-base leading-relaxed text-smoke/95 sm:text-lg">
             {about.heroSubtitle}
           </p>
         </div>
@@ -43,7 +45,7 @@ export default async function AboutUsPage() {
 
       <section className="bg-pure py-16 sm:py-24">
         <div className="container-fluemark grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <div data-reveal="fade-left" className="lg:col-span-6">
             <h2 className="font-heading text-2xl font-bold text-charcoal sm:text-3xl">
               {about.missionHeading}
             </h2>
@@ -57,17 +59,19 @@ export default async function AboutUsPage() {
             ))}
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-smoke shadow-elevated">
-              <Image
-                src={about.heroImage.src}
-                alt={about.heroImage.alt}
-                width={about.heroImage.width}
-                height={about.heroImage.height}
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="h-auto w-full object-cover"
-              />
+          <div data-reveal="fade-right" className="lg:col-span-6">
+            <div className="media-zoom-frame overflow-hidden rounded-2xl border border-smoke shadow-elevated">
+              <div data-parallax-media className="parallax-media-layer">
+                <Image
+                  src={about.heroImage.src}
+                  alt={about.heroImage.alt}
+                  width={about.heroImage.width}
+                  height={about.heroImage.height}
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="h-auto w-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -75,15 +79,22 @@ export default async function AboutUsPage() {
 
       <section className="bg-smoke-light py-16 sm:py-24">
         <div className="container-fluemark">
-          <h2 className="font-heading text-2xl font-bold text-charcoal sm:text-3xl">
+          <h2
+            data-reveal="fade-up"
+            className="font-heading text-2xl font-bold text-charcoal sm:text-3xl"
+          >
             {about.standardsHeading}
           </h2>
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div
+            data-stagger="scale-up"
+            data-stagger-step="75"
+            className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2"
+          >
             {about.standards.map((std) => (
-              <div key={std.title} className="card-fluemark p-6 sm:p-7">
+              <div key={std.title} className="card-fluemark group p-6 sm:p-7">
                 <div className="flex items-start gap-3">
                   <CheckCircle2
-                    className="mt-1 h-5 w-5 shrink-0 text-fluemark-steel"
+                    className="mt-1 h-5 w-5 shrink-0 text-fluemark-steel transition-transform duration-300 group-hover:scale-110"
                     aria-hidden="true"
                   />
                   <div>
@@ -100,7 +111,7 @@ export default async function AboutUsPage() {
       </section>
 
       <section className="bg-pure py-16 sm:py-20">
-        <div className="container-fluemark max-w-4xl">
+        <div data-reveal="fade-up" className="container-fluemark max-w-4xl">
           <h2 className="font-heading text-2xl font-bold text-charcoal sm:text-3xl">
             {about.localFocusHeading}
           </h2>

@@ -36,10 +36,10 @@ export default async function FrequentlyAskedQuestionsPage() {
 
       <section className="bg-charcoal py-14 text-pure sm:py-20">
         <div className="container-fluemark max-w-4xl">
-          <h1 className="font-heading text-3xl font-extrabold text-pure sm:text-5xl">
+          <h1 className="hero-stagger-1 font-heading text-3xl font-extrabold text-pure sm:text-5xl">
             {faqHub.h1}
           </h1>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-smoke/95 sm:text-lg">
+          <p className="hero-stagger-2 mt-4 max-w-3xl text-base leading-relaxed text-smoke/95 sm:text-lg">
             {faqHub.heroSubtitle}
           </p>
         </div>
@@ -49,7 +49,7 @@ export default async function FrequentlyAskedQuestionsPage() {
         <div className="container-fluemark max-w-4xl space-y-14">
           {faqHub.categories.map((category) => (
             <div key={category.categoryTitle}>
-              <div className="mb-6 border-b border-smoke pb-4">
+              <div data-reveal="fade-up" className="mb-6 border-b border-smoke pb-4">
                 <h2 className="font-heading text-2xl font-bold text-charcoal sm:text-3xl">
                   {category.categoryTitle}
                 </h2>
@@ -62,7 +62,10 @@ export default async function FrequentlyAskedQuestionsPage() {
       </section>
 
       <section className="bg-fluemark-tint py-14 sm:py-16">
-        <div className="container-fluemark max-w-4xl rounded-3xl border border-smoke bg-pure p-8 text-center shadow-card sm:p-12">
+        <div
+          data-reveal="zoom-in"
+          className="container-fluemark max-w-4xl rounded-3xl border border-smoke bg-pure p-8 text-center shadow-card transition-all duration-300 hover:border-fluemark/65 hover:shadow-elevated sm:p-12"
+        >
           <h2 className="font-heading text-2xl font-extrabold text-charcoal sm:text-3xl">
             Have a Question Specific to Your Fireplace or Chimney?
           </h2>

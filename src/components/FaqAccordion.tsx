@@ -8,12 +8,12 @@ interface FaqAccordionProps {
 
 export function FaqAccordion({ items }: FaqAccordionProps) {
   return (
-    <div className="space-y-3.5">
+    <div data-stagger="fade-up" data-stagger-step="55" className="space-y-3.5">
       {items.map((faq, idx) => (
         <details
           key={faq.question}
           open={idx === 0}
-          className="group rounded-2xl border border-smoke bg-pure transition-colors open:border-fluemark/70 open:shadow-card"
+          className="group rounded-2xl border border-smoke bg-pure transition-all duration-300 hover:border-fluemark/60 hover:shadow-sm open:border-fluemark/70 open:shadow-card"
         >
           <summary className="flex cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left font-heading text-base font-semibold text-charcoal sm:text-lg">
             <span>{faq.question}</span>

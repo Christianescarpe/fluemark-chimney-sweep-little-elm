@@ -31,13 +31,21 @@ export default async function TermsAndConditionsPage() {
 
       <section className="bg-charcoal py-14 text-pure sm:py-16">
         <div className="container-fluemark max-w-4xl">
-          <h1 className="font-heading text-3xl font-extrabold text-pure sm:text-4xl">{terms.h1}</h1>
-          <p className="mt-2 text-sm text-smoke/85">Effective Date: {terms.effectiveDate}</p>
+          <h1 className="hero-stagger-1 font-heading text-3xl font-extrabold text-pure sm:text-4xl">
+            {terms.h1}
+          </h1>
+          <p className="hero-stagger-2 mt-2 text-sm text-smoke/85">
+            Effective Date: {terms.effectiveDate}
+          </p>
         </div>
       </section>
 
       <section className="bg-pure py-14 sm:py-20">
-        <div className="container-fluemark max-w-4xl space-y-8 text-sm leading-relaxed text-charcoal/90 sm:text-base">
+        <div
+          data-stagger="fade-up"
+          data-stagger-step="55"
+          className="container-fluemark max-w-4xl space-y-8 text-sm leading-relaxed text-charcoal/90 sm:text-base"
+        >
           <div>
             <h2 className="font-heading text-xl font-bold text-charcoal sm:text-2xl">
               1. Acceptance of Terms

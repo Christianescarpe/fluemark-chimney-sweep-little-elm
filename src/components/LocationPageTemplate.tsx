@@ -102,39 +102,45 @@ export function LocationPageTemplate({
 
       {/* Section 2: Full-Bleed Hero Section (Matching Homepage Hero Design) */}
       <section className="relative overflow-hidden bg-charcoal text-pure">
-        <div className="absolute inset-0">
-          <Image
-            src={location.heroImage.src}
-            alt={location.heroImage.alt}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center opacity-35"
-          />
+        <div className="absolute inset-0 overflow-hidden">
+          <div data-parallax-hero className="parallax-hero-layer absolute inset-0">
+            <Image
+              src={location.heroImage.src}
+              alt={location.heroImage.alt}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center opacity-35"
+            />
+          </div>
           <div
             className="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/90 to-fluemark-steel/55"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-charcoal/70 to-transparent"
             aria-hidden="true"
           />
         </div>
 
         <div className="container-fluemark relative z-10 py-20 sm:py-28 lg:py-32">
-          <div className="max-w-3xl animate-fade-up">
-            <div className="inline-flex items-center gap-2 rounded-full border border-fluemark/45 bg-charcoal-light/80 px-4 py-1.5 text-xs font-semibold tracking-wide text-smoke backdrop-blur-sm sm:text-sm">
+          <div className="max-w-3xl">
+            <div className="hero-stagger-1 inline-flex items-center gap-2 rounded-full border border-fluemark/45 bg-charcoal-light/80 px-4 py-1.5 text-xs font-semibold tracking-wide text-smoke backdrop-blur-sm sm:text-sm">
               <MapPin className="h-3.5 w-3.5 text-fluemark" aria-hidden="true" />
               <span>
                 {location.cityName} • {location.countyName} ({location.distanceNote})
               </span>
             </div>
 
-            <h1 className="mt-6 font-heading text-4xl font-extrabold leading-[1.12] tracking-tight text-pure sm:text-5xl lg:text-6xl">
+            <h1 className="hero-stagger-2 mt-6 font-heading text-4xl font-extrabold leading-[1.12] tracking-tight text-pure sm:text-5xl lg:text-6xl">
               {location.h1}
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-smoke/95 sm:text-lg">
+            <p className="hero-stagger-3 mt-6 max-w-2xl text-base leading-relaxed text-smoke/95 sm:text-lg">
               {location.heroSubtitle}
             </p>
 
-            <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <div className="hero-stagger-4 mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
               <a href={site.phoneHref} className="btn-primary text-base">
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 <span>Request a Free Estimate</span>
@@ -145,7 +151,7 @@ export function LocationPageTemplate({
               </Link>
             </div>
 
-            <ul className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-pure/15 pt-6 text-sm text-smoke">
+            <ul className="hero-stagger-5 mt-10 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-pure/15 pt-6 text-sm text-smoke">
               <li className="inline-flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-fluemark" aria-hidden="true" />
                 <span>Dust-Contained HEPA Sweeping</span>
@@ -166,7 +172,7 @@ export function LocationPageTemplate({
       {/* Section 3: Two-Column Introduction (Matching Homepage Introduction Design) */}
       <section className="bg-pure py-16 sm:py-24">
         <div className="container-fluemark grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <div data-reveal="fade-left" className="lg:col-span-6">
             <p className="font-heading text-xs font-bold uppercase tracking-widest text-fluemark-steel">
               Local Residential Hearth Care in {location.cityName}
             </p>
@@ -203,17 +209,21 @@ export function LocationPageTemplate({
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <figure className="overflow-hidden rounded-2xl border border-smoke bg-smoke-light shadow-elevated">
-              <Image
-                src={location.featurePhoto.src}
-                alt={location.featurePhoto.alt}
-                width={location.featurePhoto.width}
-                height={location.featurePhoto.height}
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="h-auto w-full object-cover"
-              />
-              <figcaption className="border-t border-smoke bg-pure px-6 py-4 text-sm leading-relaxed text-charcoal/90">
+          <div data-reveal="fade-right" className="lg:col-span-6">
+            <figure className="media-zoom-frame overflow-hidden rounded-2xl border border-smoke bg-smoke-light shadow-elevated">
+              <div className="overflow-hidden">
+                <div data-parallax-media className="parallax-media-layer">
+                  <Image
+                    src={location.featurePhoto.src}
+                    alt={location.featurePhoto.alt}
+                    width={location.featurePhoto.width}
+                    height={location.featurePhoto.height}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="h-auto w-full object-cover"
+                  />
+                </div>
+              </div>
+              <figcaption className="relative z-10 border-t border-smoke bg-pure px-6 py-4 text-sm leading-relaxed text-charcoal/90">
                 <span className="mr-2 inline-block rounded-md bg-fluemark-tint px-2.5 py-0.5 font-heading text-xs font-bold text-fluemark-steel">
                   {location.featurePhoto.badge}
                 </span>
@@ -227,7 +237,7 @@ export function LocationPageTemplate({
       {/* Section 4: Our Services 3-Column Card Grid (Matching Homepage Services Section) */}
       <section className="bg-smoke-light py-16 sm:py-24">
         <div className="container-fluemark">
-          <div className="mx-auto max-w-3xl text-center">
+          <div data-reveal="fade-up" className="mx-auto max-w-3xl text-center">
             <p className="font-heading text-xs font-bold uppercase tracking-widest text-fluemark-steel">
               Complete Chimney &amp; Hearth Solutions
             </p>
@@ -241,12 +251,19 @@ export function LocationPageTemplate({
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            data-stagger="scale-up"
+            data-stagger-step="75"
+            className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          >
             {location.featuredServices.map((fs) => {
               const service = allServices.find((s) => s.slug === fs.serviceSlug);
               if (!service) return null;
               return (
-                <article key={service.slug} className="card-fluemark flex flex-col overflow-hidden">
+                <article
+                  key={service.slug}
+                  className="card-fluemark group flex flex-col overflow-hidden"
+                >
                   <Link
                     href={`/${service.slug}`}
                     className="relative block aspect-[16/9] w-full overflow-hidden bg-charcoal"
@@ -256,7 +273,7 @@ export function LocationPageTemplate({
                       alt={service.heroImage.alt}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-500 hover:scale-105"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
                     />
                   </Link>
                   <div className="flex flex-1 flex-col p-6">
@@ -277,7 +294,10 @@ export function LocationPageTemplate({
                         className="inline-flex items-center gap-1.5 font-heading text-sm font-bold text-fluemark-steel transition-colors hover:text-charcoal"
                       >
                         <span>Explore {service.shortTitle} Details</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        <ArrowRight
+                          className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                          aria-hidden="true"
+                        />
                       </Link>
                     </div>
                   </div>
@@ -286,7 +306,7 @@ export function LocationPageTemplate({
             })}
           </div>
 
-          <div className="mt-10 text-center">
+          <div data-reveal="fade-up" className="mt-10 text-center">
             <Link href="/our-services" className="btn-secondary-dark text-sm">
               <span>Explore All 12 Chimney Services</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -298,7 +318,7 @@ export function LocationPageTemplate({
       {/* Section 5: Why Choose Fluemark? 6-Card Pillar Grid (Matching Homepage Section 5) */}
       <section className="bg-pure py-16 sm:py-24">
         <div className="container-fluemark">
-          <div className="mx-auto max-w-3xl text-center">
+          <div data-reveal="fade-up" className="mx-auto max-w-3xl text-center">
             <p className="font-heading text-xs font-bold uppercase tracking-widest text-fluemark-steel">
               The Fluemark Standard
             </p>
@@ -312,13 +332,14 @@ export function LocationPageTemplate({
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div
+            data-stagger="fade-up"
+            data-stagger-step="65"
+            className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+          >
             {whyChoosePillars.map(({ title, description, Icon }) => (
-              <div
-                key={title}
-                className="rounded-2xl border border-smoke bg-fluemark-tint/60 p-7 transition-colors hover:border-fluemark"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-charcoal text-fluemark">
+              <div key={title} className="pillar-card">
+                <div className="pillar-icon">
                   <Icon className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <h3 className="mt-5 font-heading text-lg font-bold text-charcoal">{title}</h3>
@@ -332,7 +353,7 @@ export function LocationPageTemplate({
       {/* Section 6: Local Chimney Challenges Educational Section (Matching Homepage Section 6) */}
       <section className="bg-fluemark-tint py-16 sm:py-24">
         <div className="container-fluemark">
-          <div className="max-w-3xl">
+          <div data-reveal="fade-up" className="max-w-3xl">
             <p className="font-heading text-xs font-bold uppercase tracking-widest text-fluemark-steel">
               Local {location.countyName} Chimney Insight
             </p>
@@ -346,11 +367,15 @@ export function LocationPageTemplate({
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div
+            data-stagger="fade-up"
+            data-stagger-step="90"
+            className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2"
+          >
             {location.localChallenges.map((challenge) => (
               <div
                 key={challenge.title}
-                className="rounded-2xl border border-smoke bg-pure p-7 shadow-card"
+                className="rounded-2xl border border-smoke bg-pure p-7 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-fluemark/65 hover:shadow-elevated"
               >
                 <h3 className="font-heading text-xl font-bold text-charcoal">{challenge.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-charcoal/85">
@@ -360,20 +385,26 @@ export function LocationPageTemplate({
             ))}
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-6 text-sm font-semibold">
+          <div data-reveal="fade-in" className="mt-8 flex flex-wrap items-center gap-6 text-sm font-semibold">
             <Link
               href="/chimney-inspection-little-elm-tx"
-              className="inline-flex items-center gap-1.5 text-charcoal hover:text-fluemark-steel"
+              className="group inline-flex items-center gap-1.5 text-charcoal transition-colors hover:text-fluemark-steel"
             >
               <span>Learn about interior camera &amp; rooftop chimney inspections</span>
-              <ArrowRight className="h-4 w-4 text-fluemark-steel" aria-hidden="true" />
+              <ArrowRight
+                className="h-4 w-4 text-fluemark-steel transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </Link>
             <Link
               href="/chimney-maintenance-little-elm-tx"
-              className="inline-flex items-center gap-1.5 text-charcoal hover:text-fluemark-steel"
+              className="group inline-flex items-center gap-1.5 text-charcoal transition-colors hover:text-fluemark-steel"
             >
               <span>Explore seasonal preventative chimney maintenance</span>
-              <ArrowRight className="h-4 w-4 text-fluemark-steel" aria-hidden="true" />
+              <ArrowRight
+                className="h-4 w-4 text-fluemark-steel transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </Link>
           </div>
         </div>
@@ -382,7 +413,7 @@ export function LocationPageTemplate({
       {/* Section 7: How Our Process Works 4-Step Dark Section (Matching Homepage Section 7) */}
       <section className="bg-charcoal py-16 text-pure sm:py-24">
         <div className="container-fluemark">
-          <div className="mx-auto max-w-3xl text-center">
+          <div data-reveal="fade-up" className="mx-auto max-w-3xl text-center">
             <p className="font-heading text-xs font-bold uppercase tracking-widest text-fluemark">
               Simple, Transparent Workflow
             </p>
@@ -395,15 +426,14 @@ export function LocationPageTemplate({
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div
+            data-stagger="scale-up"
+            data-stagger-step="85"
+            className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          >
             {processSteps.map((step) => (
-              <div
-                key={step.number}
-                className="relative rounded-2xl border border-pure/12 bg-charcoal-light p-6"
-              >
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-fluemark font-heading text-base font-extrabold text-pure">
-                  {step.number}
-                </span>
+              <div key={step.number} className="step-card">
+                <span className="step-badge">{step.number}</span>
                 <h3 className="mt-5 font-heading text-lg font-bold text-pure">{step.title}</h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-smoke/85">{step.description}</p>
               </div>
@@ -416,7 +446,7 @@ export function LocationPageTemplate({
       <section className="bg-pure py-16 sm:py-24">
         <div className="container-fluemark">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+            <div data-reveal="fade-left" className="lg:col-span-5">
               <p className="font-heading text-xs font-bold uppercase tracking-widest text-fluemark-steel">
                 Local Neighborhood Coverage
               </p>
@@ -487,14 +517,21 @@ export function LocationPageTemplate({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+            <div
+              data-stagger="fade-right"
+              data-stagger-step="55"
+              className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7"
+            >
               {location.neighborhoods.map((nb) => (
                 <div
                   key={nb}
-                  className="rounded-2xl border border-smoke bg-smoke-light/65 p-5 transition-colors hover:border-fluemark/60 hover:bg-pure"
+                  className="group rounded-2xl border border-smoke bg-smoke-light/65 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-fluemark/65 hover:bg-pure hover:shadow-card"
                 >
                   <div className="flex items-center gap-2">
-                    <MapPin className="h-4 w-4 shrink-0 text-fluemark-steel" aria-hidden="true" />
+                    <MapPin
+                      className="h-4 w-4 shrink-0 text-fluemark-steel transition-transform duration-300 group-hover:scale-110"
+                      aria-hidden="true"
+                    />
                     <h3 className="font-heading text-base font-bold text-charcoal">{nb}</h3>
                   </div>
                   <p className="mt-1.5 text-xs leading-relaxed text-charcoal/80">
@@ -505,7 +542,7 @@ export function LocationPageTemplate({
             </div>
           </div>
 
-          <div className="mt-12">
+          <div data-reveal="zoom-in" className="mt-12">
             <GoogleMapEmbed
               embedUrl={cityMapEmbedUrl}
               externalUrl={site.mapExternalUrl}
@@ -519,7 +556,7 @@ export function LocationPageTemplate({
       {/* Section 9: Frequently Asked Questions (Matching Homepage Section 9) */}
       <section className="bg-smoke-light py-16 sm:py-24">
         <div className="container-fluemark max-w-4xl">
-          <div className="text-center">
+          <div data-reveal="fade-up" className="text-center">
             <p className="font-heading text-xs font-bold uppercase tracking-widest text-fluemark-steel">
               Common {shortCity} Homeowner Questions
             </p>
@@ -536,13 +573,16 @@ export function LocationPageTemplate({
             <FaqAccordion items={location.faqs} />
           </div>
 
-          <div className="mt-8 text-center">
+          <div data-reveal="fade-in" className="mt-8 text-center">
             <Link
               href="/frequently-asked-questions"
-              className="inline-flex items-center gap-1.5 font-heading text-sm font-bold text-fluemark-steel hover:text-charcoal"
+              className="group inline-flex items-center gap-1.5 font-heading text-sm font-bold text-fluemark-steel transition-colors hover:text-charcoal"
             >
               <span>View All Chimney &amp; Fireplace FAQs</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </Link>
           </div>
         </div>
@@ -551,7 +591,10 @@ export function LocationPageTemplate({
       {/* Section 10: Final CTA Gradient Card (Matching Homepage Section 10) */}
       <section className="bg-charcoal py-16 text-pure sm:py-20">
         <div className="container-fluemark">
-          <div className="rounded-3xl border border-fluemark/35 bg-gradient-to-br from-charcoal-light via-charcoal to-fluemark-steel/40 p-8 text-center shadow-elevated sm:p-14">
+          <div
+            data-reveal="zoom-in"
+            className="rounded-3xl border border-fluemark/35 bg-gradient-to-br from-charcoal-light via-charcoal to-fluemark-steel/40 p-8 text-center shadow-elevated transition-colors duration-500 hover:border-fluemark/65 sm:p-14"
+          >
             <h2 className="mx-auto max-w-2xl font-heading text-3xl font-extrabold text-pure sm:text-4xl">
               {location.ctaHeading}
             </h2>

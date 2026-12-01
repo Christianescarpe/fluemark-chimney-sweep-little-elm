@@ -33,13 +33,13 @@ export default async function ContactUsPage() {
 
       <section className="bg-charcoal py-14 text-pure sm:py-20">
         <div className="container-fluemark max-w-4xl">
-          <h1 className="font-heading text-3xl font-extrabold text-pure sm:text-5xl">
+          <h1 className="hero-stagger-1 font-heading text-3xl font-extrabold text-pure sm:text-5xl">
             {contact.h1}
           </h1>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-smoke/95 sm:text-lg">
+          <p className="hero-stagger-2 mt-4 max-w-3xl text-base leading-relaxed text-smoke/95 sm:text-lg">
             {contact.heroSubtitle}
           </p>
-          <div className="mt-7 flex flex-wrap gap-3.5">
+          <div className="hero-stagger-3 mt-7 flex flex-wrap gap-3.5">
             <a href={site.phoneHref} className="btn-primary text-base">
               <Phone className="h-4 w-4" aria-hidden="true" />
               <span>{site.callNowLabel}</span>
@@ -60,7 +60,7 @@ export default async function ContactUsPage() {
       <section className="bg-fluemark-tint/60 py-16 sm:py-24">
         <div className="container-fluemark grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
           {/* Left Column: Direct Phone Scheduling & Preparation Details */}
-          <div className="space-y-6 lg:col-span-5">
+          <div data-reveal="fade-left" className="space-y-6 lg:col-span-5">
             <div className="rounded-2xl border border-smoke bg-pure p-7 shadow-elevated">
               <h2 className="font-heading text-2xl font-bold text-charcoal">
                 Call for a Free Estimate or Appointment
@@ -168,7 +168,7 @@ export default async function ContactUsPage() {
           </div>
 
           {/* Right Column: Interactive Google Maps Embed & Local Coverage */}
-          <div className="space-y-6 lg:col-span-7">
+          <div data-reveal="fade-right" className="space-y-6 lg:col-span-7">
             <div>
               <h2 className="font-heading text-2xl font-extrabold text-charcoal sm:text-3xl">
                 {contact.formHeading}

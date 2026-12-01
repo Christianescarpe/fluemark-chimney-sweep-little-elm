@@ -15,12 +15,33 @@ export function Header({ site }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMobileSubmenu, setOpenMobileSubmenu] = useState<string | null>(null);
   const [openDesktopDropdown, setOpenDesktopDropdown] = useState<string | null>(null);
+  const [isScrolled, setIsScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setMobileOpen(false);
     setOpenDesktopDropdown(null);
   }, [pathname]);
+
+  useEffect(() => {
+    let rafId = 0;
+    const handleScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const y = window.scrollY || window.pageYOffset || 0;
+        // Hysteresis prevents flicker near the scroll threshold
+        setIsScrolled((prev) => (prev ? y > 12 : y > 44));
+      });
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -33,9 +54,21 @@ export function Header({ site }: HeaderProps) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-smoke bg-pure/95 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-50 w-full border-b transition-[background-color,box-shadow,border-color] duration-300 ${
+        isScrolled
+          ? 'border-smoke/90 bg-pure/[0.98] shadow-card backdrop-blur-lg'
+          : 'border-smoke bg-pure/95 backdrop-blur-md'
+      }`}
+    >
       {/* Subtle Top Utility Strip */}
-      <div className="hidden border-b border-smoke/70 bg-fluemark-tint py-1.5 text-xs text-charcoal lg:block">
+      <div
+        className={`hidden overflow-hidden bg-fluemark-tint text-xs text-charcoal transition-all duration-300 lg:block ${
+          isScrolled
+            ? 'max-h-0 border-b border-transparent py-0 opacity-0'
+            : 'max-h-9 border-b border-smoke/70 py-1.5 opacity-100'
+        }`}
+      >
         <div className="container-fluemark flex items-center justify-between">
           <div className="flex items-center gap-2 font-medium">
             <MapPin className="h-3.5 w-3.5 text-fluemark-steel" aria-hidden="true" />
@@ -56,10 +89,14 @@ export function Header({ site }: HeaderProps) {
       </div>
 
       {/* Main Sticky Navigation Bar */}
-      <div className="container-fluemark flex h-24 items-center justify-between gap-4 sm:h-28">
+      <div
+        className={`container-fluemark flex items-center justify-between gap-4 transition-[height] duration-300 ${
+          isScrolled ? 'h-[72px] sm:h-20' : 'h-24 sm:h-28'
+        }`}
+      >
         <Link
           href="/"
-          className="flex shrink-0 items-center py-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fluemark"
+          className="flex shrink-0 items-center py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fluemark"
           aria-label={`${site.businessName} — Home`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -68,7 +105,9 @@ export function Header({ site }: HeaderProps) {
             alt={site.logoLight.alt}
             width={site.logoLight.width}
             height={site.logoLight.height}
-            className="h-[78px] w-auto sm:h-[92px]"
+            className={`w-auto transition-[height,transform] duration-300 hover:scale-[1.02] ${
+              isScrolled ? 'h-[58px] sm:h-[68px]' : 'h-[78px] sm:h-[92px]'
+            }`}
           />
         </Link>
 
@@ -130,7 +169,7 @@ export function Header({ site }: HeaderProps) {
                   </div>
 
                   {isOpen && (
-                    <div className="absolute left-1/2 top-full w-[660px] -translate-x-1/2 pt-2">
+                    <div className="animate-dropdown-in absolute left-1/2 top-full w-[660px] -translate-x-1/2 pt-2">
                       <div className="rounded-2xl border border-smoke bg-pure p-5 shadow-elevated">
                         <div className="mb-3 flex items-center justify-between border-b border-smoke/70 pb-2.5">
                           <span className="font-heading text-xs font-bold uppercase tracking-wider text-fluemark-steel">
@@ -235,7 +274,7 @@ export function Header({ site }: HeaderProps) {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="max-h-[calc(100vh-6rem)] overflow-y-auto border-t border-smoke bg-pure px-4 pb-6 pt-3 shadow-elevated lg:hidden">
+        <div className="animate-drawer-in max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-smoke bg-pure px-4 pb-6 pt-3 shadow-elevated lg:hidden">
           <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
             {site.navigation.map((item) => {
               if (item.children && item.children.length > 0) {

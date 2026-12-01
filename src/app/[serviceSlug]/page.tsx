@@ -138,18 +138,18 @@ export default async function IndividualServicePage({ params }: ServicePageProps
       {/* 1 & 2: Service Hero with SEO H1 & Dedicated Professional Hero Image */}
       <section className="relative overflow-hidden bg-charcoal py-14 text-pure sm:py-20">
         <div className="container-fluemark grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          <div className="animate-fade-up lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-fluemark/40 bg-charcoal-light px-3.5 py-1 text-xs font-semibold text-fluemark">
+          <div className="lg:col-span-7">
+            <div className="hero-stagger-1 inline-flex items-center gap-2 rounded-full border border-fluemark/40 bg-charcoal-light px-3.5 py-1 text-xs font-semibold text-fluemark">
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Little Elm &amp; Denton County, TX</span>
             </div>
-            <h1 className="mt-4 font-heading text-3xl font-extrabold leading-tight text-pure sm:text-4xl lg:text-5xl">
+            <h1 className="hero-stagger-2 mt-4 font-heading text-3xl font-extrabold leading-tight text-pure sm:text-4xl lg:text-5xl">
               {service.h1}
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-smoke/95 sm:text-lg">
+            <p className="hero-stagger-3 mt-4 max-w-2xl text-base leading-relaxed text-smoke/95 sm:text-lg">
               {service.heroSubtitle}
             </p>
-            <div className="mt-7 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <div className="hero-stagger-4 mt-7 flex flex-col gap-3.5 sm:flex-row sm:items-center">
               <a href={site.phoneHref} className="btn-primary">
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 <span>Call for Free Estimate: {site.phoneDisplay}</span>
@@ -161,17 +161,19 @@ export default async function IndividualServicePage({ params }: ServicePageProps
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-pure/15 bg-charcoal-light shadow-elevated">
-              <Image
-                src={service.heroImage.src}
-                alt={service.heroImage.alt}
-                width={service.heroImage.width}
-                height={service.heroImage.height}
-                priority
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="aspect-[16/9] h-auto w-full object-cover"
-              />
+          <div className="hero-media-enter lg:col-span-5">
+            <div className="media-zoom-frame overflow-hidden rounded-2xl border border-pure/15 bg-charcoal-light shadow-elevated">
+              <div data-parallax-media className="parallax-media-layer">
+                <Image
+                  src={service.heroImage.src}
+                  alt={service.heroImage.alt}
+                  width={service.heroImage.width}
+                  height={service.heroImage.height}
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="aspect-[16/9] h-auto w-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -182,7 +184,7 @@ export default async function IndividualServicePage({ params }: ServicePageProps
         <div className="container-fluemark grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
           <div className="space-y-12 lg:col-span-7 xl:col-span-8">
             {/* 3: Unique Introduction */}
-            <div className="space-y-4">
+            <div data-reveal="fade-up" className="space-y-4">
               {service.introduction.map((para, idx) => (
                 <p key={idx} className="text-base leading-relaxed text-charcoal/90 sm:text-lg">
                   <RichText text={para} />
@@ -191,7 +193,10 @@ export default async function IndividualServicePage({ params }: ServicePageProps
             </div>
 
             {/* 4: Detailed Service Explanation (Question-Led H2 + Direct Answer + Subheadings) */}
-            <div className="rounded-2xl border border-smoke bg-fluemark-tint/55 p-6 sm:p-8">
+            <div
+              data-reveal="fade-up"
+              className="rounded-2xl border border-smoke bg-fluemark-tint/55 p-6 sm:p-8"
+            >
               <h2 className="font-heading text-2xl font-bold text-charcoal sm:text-3xl">
                 {service.detailedExplanation.heading}
               </h2>
@@ -205,11 +210,15 @@ export default async function IndividualServicePage({ params }: ServicePageProps
               ))}
 
               {service.detailedExplanation.subheadings && (
-                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div
+                  data-stagger="scale-up"
+                  data-stagger-step="70"
+                  className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2"
+                >
                   {service.detailedExplanation.subheadings.map((sub) => (
                     <div
                       key={sub.heading}
-                      className="rounded-xl border border-smoke bg-pure p-5 shadow-sm"
+                      className="rounded-xl border border-smoke bg-pure p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-fluemark/65 hover:shadow-card"
                     >
                       <h3 className="font-heading text-base font-bold text-charcoal">
                         {sub.heading}
@@ -225,21 +234,26 @@ export default async function IndividualServicePage({ params }: ServicePageProps
 
             {/* In-Body Editorial Photo Feature #1 */}
             {primaryInlinePhoto && (
-              <figure className="overflow-hidden rounded-2xl border border-smoke bg-pure shadow-elevated">
+              <figure
+                data-reveal="zoom-in"
+                className="media-zoom-frame overflow-hidden rounded-2xl border border-smoke bg-pure shadow-elevated"
+              >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal">
-                  <Image
-                    src={primaryInlinePhoto.src}
-                    alt={primaryInlinePhoto.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 66vw"
-                    className="object-cover"
-                  />
-                  <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-charcoal/90 px-3.5 py-1.5 font-heading text-xs font-bold text-pure backdrop-blur-sm">
+                  <div data-parallax-media className="parallax-media-layer absolute inset-0">
+                    <Image
+                      src={primaryInlinePhoto.src}
+                      alt={primaryInlinePhoto.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 66vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-charcoal/90 px-3.5 py-1.5 font-heading text-xs font-bold text-pure backdrop-blur-sm">
                     <Camera className="h-3.5 w-3.5 text-fluemark" aria-hidden="true" />
                     <span>{primaryInlinePhoto.badge}</span>
                   </div>
                 </div>
-                <figcaption className="border-t border-smoke bg-fluemark-tint/60 px-6 py-4 text-sm leading-relaxed text-charcoal">
+                <figcaption className="relative z-10 border-t border-smoke bg-fluemark-tint/60 px-6 py-4 text-sm leading-relaxed text-charcoal">
                   {primaryInlinePhoto.caption}
                 </figcaption>
               </figure>
@@ -247,21 +261,27 @@ export default async function IndividualServicePage({ params }: ServicePageProps
 
             {/* 5: Common Chimney Problems Related to the Service */}
             <div>
-              <h2 className="font-heading text-2xl font-bold text-charcoal sm:text-3xl">
-                {service.commonProblemsHeading}
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-charcoal-muted">
-                {service.commonProblemsIntro}
-              </p>
-              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div data-reveal="fade-up">
+                <h2 className="font-heading text-2xl font-bold text-charcoal sm:text-3xl">
+                  {service.commonProblemsHeading}
+                </h2>
+                <p className="mt-3 text-base leading-relaxed text-charcoal-muted">
+                  {service.commonProblemsIntro}
+                </p>
+              </div>
+              <div
+                data-stagger="fade-up"
+                data-stagger-step="70"
+                className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2"
+              >
                 {service.commonProblems.map((problem) => (
                   <div
                     key={problem.title}
-                    className="rounded-2xl border border-smoke bg-smoke-light/65 p-5"
+                    className="group rounded-2xl border border-smoke bg-smoke-light/65 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-fluemark/65 hover:bg-pure hover:shadow-card"
                   >
                     <div className="flex items-start gap-3">
                       <AlertTriangle
-                        className="mt-0.5 h-5 w-5 shrink-0 text-fluemark-steel"
+                        className="mt-0.5 h-5 w-5 shrink-0 text-fluemark-steel transition-transform duration-300 group-hover:scale-110"
                         aria-hidden="true"
                       />
                       <div>
@@ -280,18 +300,24 @@ export default async function IndividualServicePage({ params }: ServicePageProps
 
             {/* 6: Benefits of Professional Service */}
             <div>
-              <h2 className="font-heading text-2xl font-bold text-charcoal sm:text-3xl">
-                {service.benefitsHeading}
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-charcoal-muted">
-                {service.benefitsIntro}
-              </p>
-              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div data-reveal="fade-up">
+                <h2 className="font-heading text-2xl font-bold text-charcoal sm:text-3xl">
+                  {service.benefitsHeading}
+                </h2>
+                <p className="mt-3 text-base leading-relaxed text-charcoal-muted">
+                  {service.benefitsIntro}
+                </p>
+              </div>
+              <div
+                data-stagger="scale-up"
+                data-stagger-step="70"
+                className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2"
+              >
                 {service.benefits.map((benefit) => (
-                  <div key={benefit.title} className="card-fluemark p-5">
+                  <div key={benefit.title} className="card-fluemark group p-5">
                     <div className="flex items-start gap-3">
                       <CheckCircle2
-                        className="mt-0.5 h-5 w-5 shrink-0 text-fluemark-steel"
+                        className="mt-0.5 h-5 w-5 shrink-0 text-fluemark-steel transition-transform duration-300 group-hover:scale-110"
                         aria-hidden="true"
                       />
                       <div>
@@ -309,7 +335,7 @@ export default async function IndividualServicePage({ params }: ServicePageProps
             </div>
 
             {/* 7: Explanation of the Service Process */}
-            <div className="rounded-2xl bg-charcoal p-6 text-pure sm:p-8">
+            <div data-reveal="fade-up" className="rounded-2xl bg-charcoal p-6 text-pure sm:p-8">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-fluemark">
                 <Wrench className="h-4 w-4" aria-hidden="true" />
                 <span>Step-by-Step Execution</span>
@@ -318,13 +344,17 @@ export default async function IndividualServicePage({ params }: ServicePageProps
                 {service.processHeading}
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-smoke/90">{service.processIntro}</p>
-              <div className="mt-6 space-y-4">
+              <div
+                data-stagger="fade-up"
+                data-stagger-step="75"
+                className="mt-6 space-y-4"
+              >
                 {service.processSteps.map((step) => (
                   <div
                     key={step.stepNumber}
-                    className="flex items-start gap-4 rounded-xl border border-pure/10 bg-charcoal-light p-4"
+                    className="group flex items-start gap-4 rounded-xl border border-pure/10 bg-charcoal-light p-4 transition-all duration-300 hover:border-fluemark/50 hover:bg-charcoal-light/90"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-fluemark font-heading text-sm font-extrabold text-pure">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-fluemark font-heading text-sm font-extrabold text-pure transition-transform duration-300 group-hover:scale-110">
                       0{step.stepNumber}
                     </span>
                     <div>
@@ -340,28 +370,36 @@ export default async function IndividualServicePage({ params }: ServicePageProps
 
             {/* In-Body Editorial Photo Feature #2 */}
             {secondaryInlinePhoto && (
-              <figure className="overflow-hidden rounded-2xl border border-smoke bg-pure shadow-elevated">
+              <figure
+                data-reveal="zoom-in"
+                className="media-zoom-frame overflow-hidden rounded-2xl border border-smoke bg-pure shadow-elevated"
+              >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal">
-                  <Image
-                    src={secondaryInlinePhoto.src}
-                    alt={secondaryInlinePhoto.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 66vw"
-                    className="object-cover"
-                  />
-                  <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-charcoal/90 px-3.5 py-1.5 font-heading text-xs font-bold text-pure backdrop-blur-sm">
+                  <div data-parallax-media className="parallax-media-layer absolute inset-0">
+                    <Image
+                      src={secondaryInlinePhoto.src}
+                      alt={secondaryInlinePhoto.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 66vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-charcoal/90 px-3.5 py-1.5 font-heading text-xs font-bold text-pure backdrop-blur-sm">
                     <Camera className="h-3.5 w-3.5 text-fluemark" aria-hidden="true" />
                     <span>{secondaryInlinePhoto.badge}</span>
                   </div>
                 </div>
-                <figcaption className="border-t border-smoke bg-smoke-light px-6 py-4 text-sm leading-relaxed text-charcoal">
+                <figcaption className="relative z-10 border-t border-smoke bg-smoke-light px-6 py-4 text-sm leading-relaxed text-charcoal">
                   {secondaryInlinePhoto.caption}
                 </figcaption>
               </figure>
             )}
 
             {/* 8: Why Homeowners in Little Elm Should Consider the Service */}
-            <div className="rounded-2xl border border-smoke bg-smoke-light/70 p-6 sm:p-8">
+            <div
+              data-reveal="fade-up"
+              className="rounded-2xl border border-smoke bg-smoke-light/70 p-6 sm:p-8"
+            >
               <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-fluemark-steel">
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
                 <span>Local Denton County Insight</span>
@@ -405,16 +443,20 @@ export default async function IndividualServicePage({ params }: ServicePageProps
 
             {/* 9: Related Services With Visual Photo Cards & Contextual Internal Links */}
             <div>
-              <h2 className="font-heading text-2xl font-bold text-charcoal">
+              <h2 data-reveal="fade-up" className="font-heading text-2xl font-bold text-charcoal">
                 Related Chimney &amp; Fireplace Services
               </h2>
-              <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div
+                data-stagger="scale-up"
+                data-stagger-step="75"
+                className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2"
+              >
                 {service.relatedServiceSlugs.map((rel) => {
                   const relService = allServices.find((s) => s.slug === rel.slug);
                   return (
                     <div
                       key={rel.slug}
-                      className="card-fluemark flex flex-col overflow-hidden"
+                      className="card-fluemark group flex flex-col overflow-hidden"
                     >
                       {relService && (
                         <Link
@@ -426,7 +468,7 @@ export default async function IndividualServicePage({ params }: ServicePageProps
                             alt={relService.heroImage.alt}
                             fill
                             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 22vw"
-                            className="object-cover transition-transform duration-500 hover:scale-105"
+                            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
                           />
                         </Link>
                       )}
@@ -434,10 +476,13 @@ export default async function IndividualServicePage({ params }: ServicePageProps
                         <p className="text-xs leading-relaxed text-charcoal-muted">{rel.reason}</p>
                         <Link
                           href={`/${rel.slug}`}
-                          className="mt-4 inline-flex items-center gap-1.5 font-heading text-sm font-bold text-fluemark-steel hover:text-charcoal"
+                          className="mt-4 inline-flex items-center gap-1.5 font-heading text-sm font-bold text-fluemark-steel transition-colors hover:text-charcoal"
                         >
                           <span className="capitalize">{rel.anchorText}</span>
-                          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          <ArrowRight
+                            className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+                            aria-hidden="true"
+                          />
                         </Link>
                       </div>
                     </div>
@@ -448,7 +493,10 @@ export default async function IndividualServicePage({ params }: ServicePageProps
 
             {/* 10: Service-Specific FAQs (4+ Unique Questions) */}
             <div>
-              <h2 className="font-heading text-2xl font-bold text-charcoal sm:text-3xl">
+              <h2
+                data-reveal="fade-up"
+                className="font-heading text-2xl font-bold text-charcoal sm:text-3xl"
+              >
                 Frequently Asked Questions About {service.shortTitle}
               </h2>
               <div className="mt-6">
@@ -458,8 +506,11 @@ export default async function IndividualServicePage({ params }: ServicePageProps
           </div>
 
           {/* Sticky Sidebar Direct Call Estimate & Google Map Card */}
-          <aside className="space-y-6 lg:sticky lg:top-32 lg:col-span-5 xl:col-span-4">
-            <div className="rounded-2xl bg-charcoal p-6 text-pure shadow-elevated sm:p-7">
+          <aside className="space-y-6 lg:sticky lg:top-24 lg:col-span-5 xl:col-span-4">
+            <div
+              data-reveal="fade-right"
+              className="rounded-2xl bg-charcoal p-6 text-pure shadow-elevated sm:p-7"
+            >
               <div className="inline-flex items-center gap-2 rounded-full bg-charcoal-light px-3 py-1 text-xs font-semibold text-fluemark">
                 <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{site.businessHours}</span>
@@ -519,12 +570,14 @@ export default async function IndividualServicePage({ params }: ServicePageProps
               </div>
             </div>
 
-            <GoogleMapEmbed
-              embedUrl={site.mapEmbedUrl}
-              externalUrl={site.mapExternalUrl}
-              businessName={site.businessName}
-              heightClass="h-[260px]"
-            />
+            <div data-reveal="zoom-in">
+              <GoogleMapEmbed
+                embedUrl={site.mapEmbedUrl}
+                externalUrl={site.mapExternalUrl}
+                businessName={site.businessName}
+                heightClass="h-[260px]"
+              />
+            </div>
           </aside>
         </div>
       </section>
@@ -532,7 +585,10 @@ export default async function IndividualServicePage({ params }: ServicePageProps
       {/* 11: Strong Bottom Contact CTA */}
       <section className="bg-fluemark-tint py-14 sm:py-16">
         <div className="container-fluemark">
-          <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-smoke bg-pure p-8 shadow-card lg:flex-row lg:items-center lg:p-12">
+          <div
+            data-reveal="zoom-in"
+            className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-smoke bg-pure p-8 shadow-card transition-all duration-300 hover:border-fluemark/65 hover:shadow-elevated lg:flex-row lg:items-center lg:p-12"
+          >
             <div className="max-w-2xl">
               <h2 className="font-heading text-2xl font-extrabold text-charcoal sm:text-3xl">
                 {service.ctaHeading}
