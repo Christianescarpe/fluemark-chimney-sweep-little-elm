@@ -30,6 +30,20 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: site.tagline,
     applicationName: site.businessName,
+    verification: {
+      google: 'FTkTJm_E-sPXQ1Br_Ige8vRkC3exMlLa9y4yz9_Ot9U',
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+        'max-video-preview': -1,
+      },
+    },
   };
 }
 

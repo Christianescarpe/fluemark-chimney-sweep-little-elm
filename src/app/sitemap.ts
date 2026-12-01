@@ -5,7 +5,7 @@ import { allServicesData } from '@/cms/servicesData';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = defaultSiteSettings.siteUrl;
-  const lastModified = new Date('2026-11-30');
+  const lastModified = new Date('2026-12-01');
 
   const mainRoutes: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/`, lastModified, changeFrequency: 'weekly', priority: 1.0 },
@@ -19,12 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     { url: `${baseUrl}/contact-us`, lastModified, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${baseUrl}/privacy-policy`, lastModified, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${baseUrl}/privacy-policy`, lastModified, changeFrequency: 'yearly', priority: 0.5 },
     {
       url: `${baseUrl}/terms-and-conditions`,
       lastModified,
       changeFrequency: 'yearly',
-      priority: 0.3,
+      priority: 0.5,
     },
   ];
 

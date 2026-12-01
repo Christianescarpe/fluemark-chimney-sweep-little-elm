@@ -129,8 +129,14 @@ async function runAudit() {
       issues.push(`${route}: Expected embedded Google Map iframe for city location!`);
     }
 
-    // Check accidental noindex
-    if (/name=["']robots["'][^>]*noindex/i.test(html)) {
+    // Check Google Search Console verification & explicit index, follow directives
+    if (!html.includes('name="google-site-verification" content="FTkTJm_E-sPXQ1Br_Ige8vRkC3exMlLa9y4yz9_Ot9U"')) {
+      issues.push(`${route}: Missing Google site verification meta tag!`);
+    }
+    if (!html.includes('name="robots" content="index, follow"')) {
+      issues.push(`${route}: Missing explicit index, follow robots meta tag!`);
+    }
+    if (/name=["']robots["'][^>]*noindex/i.test(html) || /noindex/i.test(html.match(/<head[\s\S]*?<\/head>/i)?.[0] || '')) {
       issues.push(`${route}: Accidental noindex directive detected!`);
     }
 

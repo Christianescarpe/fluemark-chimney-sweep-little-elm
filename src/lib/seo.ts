@@ -23,6 +23,9 @@ export function buildPageMetadata(seo: SeoMetadata, site: SiteSettings): Metadat
     alternates: {
       canonical: canonicalUrl,
     },
+    verification: {
+      google: 'FTkTJm_E-sPXQ1Br_Ige8vRkC3exMlLa9y4yz9_Ot9U',
+    },
     robots: {
       index: true,
       follow: true,
