@@ -1,21 +1,21 @@
 import type { Metadata } from 'next';
-import { Outfit, Plus_Jakarta_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { StickyMobileCallBar } from '@/components/StickyMobileCallBar';
 import { getSiteSettings } from '@/lib/wordpress';
 
-const outfit = Outfit({
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
+const outfit = localFont({
+  src: './fonts/outfit-latin.woff2',
+  weight: '600 800',
   display: 'swap',
   variable: '--font-outfit',
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const plusJakarta = localFont({
+  src: './fonts/plus-jakarta-sans-latin.woff2',
+  weight: '400 700',
   display: 'swap',
   variable: '--font-plus-jakarta',
 });
